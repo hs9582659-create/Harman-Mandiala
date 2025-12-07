@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harman Leads – Pay Per Booked Call</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: #f9fafb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0 16px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    h1 span.accent {
+      background: linear-gradient(120deg, #22c55e, #38bdf8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: #d1d5db;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub strong {
+      color: #e5e7eb;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #e5e7eb;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .cta-note {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .trust-row {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .trust-row span {
+      color: #e5e7eb;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #1e293b, #020617 55%);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .metric-label {
+      color: #9ca3af;
+    }
+
+    .metric-value {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .tagline {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .section {
+      margin-top: 56px;
+    }
+
+    .section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .section p {
+      font-size: 0.92rem;
+      color: #d1d5db;
+      margin-bottom: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 14px 14px 16px;
+      font-size: 0.86rem;
+    }
+
+    .feature h3 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .feature p {
+      margin-bottom: 0;
+      color: #cbd5f5;
+      font-size: 0.86rem;
+    }
+
+    .contact-card {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.8);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    .contact-card strong {
+      color: #e5e7eb;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      text-align: center;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="logo">Harman Leads</div>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Pay-per-meeting model – no retainers
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <div class="eyebrow">For immigration & high-ticket service firms</div>
+          <h1>
+            We book you
+            <span class="accent">qualified sales calls</span><br />
+            You only pay per meeting.
+          </h1>
+          <p class="hero-sub">
+            Stop gambling on ads and cold agencies.  
+            We use AI-powered outbound to send
+            <strong>ready-to-buy prospects</strong> directly to your calendar.
+          </p>
+
+          <div class="pill-list">
+            <span class="pill">No retainers</span>
+            <span class="pill">No ad spend</span>
+            <span class="pill">Replace no-shows free</span>
+            <span class="pill">Visa, coaching, B2B services</span>
+          </div>
+
+          <div class="cta-row">
+            <!-- MAIN CTA: WhatsApp -->
+            <a href="https://wa.me/918837845168" target="_blank">
+              <button class="btn-primary">
+                Chat with Harman on WhatsApp
+              </button>
+            </a>
+            <!-- SECOND CTA: Email -->
+            <a href="mailto:sidhusaab9341@gmail.com">
+              <button class="btn-outline">Email Harman</button>
+            </a>
+          </div>
+
+          <div class="cta-note">
+            No setup fees. You only pay for attended meetings that match your
+            criteria.
+          </div>
+
+          <div class="trust-row">
+            <span>Perfect for:</span> immigration consultants, study abroad
+            agencies, business coaches, marketing agencies, high-ticket services.
+          </div>
+        </div>
+
+        <!-- RIGHT CARD -->
+        <div class="card">
+          <div class="card-title">What we actually do for you</div>
+          <p style="font-size:0.88rem; color:#e5e7eb;">
+            We act as your silent outbound team: find your ideal prospects, contact them,
+            pre-qualify, and book them straight into your calendar.
+          </p>
+
+          <div class="metric-row">
+            <div>
+              <div class="metric-label">You pay</div>
+              <div class="metric-value">$750 / attended call</div>
+            </div>
+            <div>
+              <div class="metric-label">Typical client value</div>
+              <div class="metric-value">$3,000+</div>
+            </div>
+          </div>
+
+          <div class="metric-row" style="margin-top:14px;">
+            <div>
+              <div class="metric-label">You handle</div>
+              <div class="metric-value">Closing & service</div>
+            </div>
+            <div>
+              <div class="metric-label">We handle</div>
+              <div class="metric-value">Prospecting & booking</div>
+            </div>
+          </div>
+
+          <p class="tagline">
+            If you convert even <strong>1 in 5</strong> calls, your ROI is usually
+            3–5x on the first client alone.
+          </p>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="section" id="how-it-works">
+        <h2>How it works</h2>
+        <p>
+          Simple, transparent, and built so you can say "yes" or "no" in one short call.
+        </p>
+
+        <div class="grid-3">
+          <div class="feature">
+            <h3>1. We define your ideal client</h3>
+            <p>
+              On a short call or chat, we lock in: geography, service type, budget range,
+              and qualification questions for every lead.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>2. We run outbound with AI</h3>
+            <p>
+              Using AI-assisted research and messaging, we reach out to your exact
+              audience via email/DM, speaking in your brand voice.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>3. You get booked meetings</h3>
+            <p>
+              Qualified prospects are sent directly to your calendar or WhatsApp. You only pay
+              for those who show up and match the agreed criteria.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section class="section" id="pricing">
+        <h2>Pricing</h2>
+        <p>
+          No retainers. No "performance fee" tricks. Just a clear, per-meeting rate.
+        </p>
+
+        <div class="feature" style="margin-top:10px;">
+          <h3>Standard plan</h3>
+          <p>
+            <strong>$750 per attended meeting</strong>  
+            Minimum 5 meetings on the first campaign.
+          </p>
+          <p style="margin-top:8px;">
+            Includes: targeting setup, AI-assisted copy, qualification, and live booking.
+            No charge for no-shows or unqualified leads – we replace them.
+          </p>
+        </div>
+
+        <p style="margin-top:12px; font-size:0.86rem; color:#9ca3af;">
+          If you have a different model (e.g. revenue share or retainers), we can
+          discuss a custom structure on the call or WhatsApp chat.
+        </p>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section" id="contact">
+        <h2>Book your 10-minute chat</h2>
+        <p>
+          Tell us what you sell, what a client is worth to you, and how many new
+          clients you can realistically handle each month.
+        </p>
+
+        <div class="contact-card">
+          <div>
+            <div><strong>Ready to talk?</strong></div>
+            <div>Message Harman directly on WhatsApp or email.</div>
+          </div>
+          <div class="contact-links">
+            <a href="https://wa.me/918837845168" target="_blank">
+              <button class="btn-primary">Open WhatsApp</button>
+            </a>
+            <a href="mailto:sidhusaab9341@gmail.com">
+              <button class="btn-outline">Send an email</button>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Harman Leads – Booked-call system for immigration & high-ticket services.
+    </footer>
+  </div>
+
+  <script>
+    // Auto year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
